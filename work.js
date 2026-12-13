@@ -3,6 +3,23 @@
   const OLD = 'https://y65zhu.github.io/ProjectsPage/';
   const PROJECTS = [
     {
+      id: 'floodlight', cat: 'brand', title: 'FLOODLIGHT', tab: 'Campaign concept', page: 'floodlight-case.html',
+      kick: 'The triangle becomes light.',
+      cover: 'floodlight-post-2.jpg',
+      body: [
+        "An unofficial Ultimate Team promo concept for EA SPORTS FC 27. A floodlight's beam is a triangle, so FC 27's triangle becomes real light: in the wordmark, the player item, three social posts and a 10-second motion spot.",
+        'Made with substantial help from an AI assistant. The case study explains who did what. Unofficial concept, not affiliated with Electronic Arts.'
+      ],
+      stats: [['6', 'wordmark sketches'], ['5', 'deliverables'], ['10s', 'motion spot']],
+      meta: [['Role', 'Concept · Art direction'], ['Status', 'Unofficial concept · Dec 2026']],
+      links: [['Read the case study', 'floodlight-case.html']],
+      media: [
+        { video: 'floodlight-spot.mp4', cap: '10-second spot' },
+        { img: 'floodlight-card.jpg', cap: 'Player item: 91 to 94' },
+        { img: 'floodlight-post-1.jpg', cap: 'Teaser post' }
+      ]
+    },
+    {
       id: 'dofocus', cat: 'product brand', title: 'DoFocus', tab: 'iOS app', page: 'dofocus-case.html',
       kick: 'A focus timer with a buddy.',
       cover: 'dofocus-home.jpg',
@@ -191,10 +208,10 @@
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   // the newest work sits in the middle of the fan, DoFocus raised at rest
-  const ORDER = ['waterlooworks', 'tryon', 'cantalk', 'excel', 'biblely', 'dofocus', 'brochure', 'posters', 'antiques', 'jane', 'forget'];
+  const ORDER = ['waterlooworks', 'tryon', 'cantalk', 'excel', 'biblely', 'floodlight', 'dofocus', 'brochure', 'posters', 'antiques', 'jane', 'forget'];
   const rank = id => (ORDER.includes(id) ? ORDER.indexOf(id) : ORDER.length);
   PROJECTS.sort((a, b) => rank(a.id) - rank(b.id));
-  const FEATURED = 'dofocus';
+  const FEATURED = 'floodlight';
 
   /* ---------- cards ---------- */
   const coverHTML = p => p.cover
@@ -203,7 +220,7 @@
   PROJECTS.forEach((p, i) => {
     const b = document.createElement('button');
     // key work stands out: tier 1 in full vermilion, tier 2 in a lighter tint
-    const TIER = { dofocus: 1, biblely: 1, brochure: 2, excel: 2 };
+    const TIER = { floodlight: 1, dofocus: 1, biblely: 1, brochure: 2, excel: 2 };
     b.className = 'pcard' + (TIER[p.id] ? ` tier-${TIER[p.id]}` : '');
     b.dataset.id = p.id;
     b.setAttribute('aria-label', `${p.title} — open project`);
